@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/reset.css"> 
+    <link rel="stylesheet" href="../css/login.css"> 
+    <script defer src="../js/login.js"></script>
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#5b8731"> 
+    <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon">
+    <title>MemoryCraft | Login</title>
+</head>
+<body>
+
+    <!-- Painel de música do minecraft-->
+    <div class="music_panel">
+        <button type="button" class="music_disc_button" id="music_toggle">
+            <img src="../img/music_disc.png" alt="Disco da música" class="music_disc_icon">
+        </button>
+
+        <div class="music_info">
+            <span class="music_label">Now Playing</span>
+            <span class="music_title">Minecraft</span>
+
+            <div class="music_bar">
+                <div class="music_progress" id="music_progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Música tema do Minecraft -->
+    <audio id="bg_music" loop>
+        <source src="./audio/1-08. Minecraft.mp3" type="audio/mp3">
+        Seu navegador não suporta este recurso!
+    </audio>
+
+    <!-- Som ao clicar nos botões-->
+    <audio id="click_sound">
+        <source src="./audio/minecraft_click.mp3" type="audio/mp3">
+    </audio>
+    
+    <!-- Logo do jogo-->
+    <form class="login_form">
+        <div class="login_header">
+            <img src="../img/minecraft-logo.png" alt="logo">
+            <h1>MemoryCraft</h1>
+        </div>
+
+        <!-- Local para inserir nome do jogador ou jogadores-->
+        <input type="text" placeholder="Player Name" class="login_input">
+        <input type="text" placeholder="Player 2 Name" class="login_input login_input_player2 hidden_input">
+
+        <!-- Modo de jogo-->
+        <button type="button" class="login_button mode_button">
+            Game Mode: 1 player
+        </button>
+
+        <!-- Dificuldade do jogo-->
+        <button type="button" class="login_button difficulty_button">
+            Difficulty: Normal
+        </button>
+
+        <!-- Botão para ir para página do jogo-->
+        <button type="submit" class="login_button play_button" disabled>Play</button>
+
+    </form>
+
+    <script>
+        if('serviceWorker' in navigator) {
+
+            navigator.serviceWorker.register('../service-worker.js')
+                .then(() => {
+                    console.log('Service Worker registrado com sucesso!');
+                })
+                .catch(error => {
+                    console.log('Erro ao registar Service Worker', error);
+                });
+        }
+    </script>
+
+</body>
+</html>

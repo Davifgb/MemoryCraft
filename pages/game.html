@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/reset.css"> 
+    <link rel="stylesheet" href="../css/game.css"> 
+    <script defer src="../js/game.js"></script> 
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#5b8731"> 
+    <link rel="shortcut icon" href="../img/favicon.png" type="image/x-icon">
+    <title>MemoryCraft</title>
+</head>
+<body>
+    
+    <!-- Painel de música do minecraft-->
+    <main>
+        <div class="music_panel game_music_panel">
+            <button type="button" class="music_disc_button" id="music_toggle">
+                <img src="../img/music_disc.png" alt="Disco da música" class="music_disc_icon">
+            </button>
+
+            <div class="music_info">
+                <span class="music_label">Now Playing</span>
+                <span class="music_title">Cat</span>
+
+                <div class="music_bar">
+                    <div class="music_progress" id="music_progress"></div>
+                </div>
+            </div>
+        </div>
+
+    <!-- Música tema do Minecraft -->
+    <audio id="bg_music" loop>
+        <source src="./audio/C418 - Cat.mp3" type="audio/mp3">
+        Seu navegador não suporta este recurso!
+    </audio>
+
+    <!-- Som de levar dano do Minecraft ao errar os cards do jogo da memória-->
+    <audio id="damage_sound">
+        <source src="./audio/damage.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- Som de "coletar xp" do Minecraft ao acertar os cards do jogo da memória-->
+    <audio id="match_sound">
+        <source src="./audio/xp_match.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- HUD dos Jogadores-->
+    <header class="game_header">
+
+        <!-- Player 1-->
+        <div class="header_box player_box player1_box active_turn">
+            <img src="../img/Player_one.png" alt="Ícone do jogador 1" class="header_icon">
+            <div class="header_text">
+                <span class="header_label">Player 1</span>
+                <span class="player player1_name"></span>
+                <span class="player_attempts attempts_label_player1">Tentativas: <span class="attempts_player1">0</span></span> <!-- Tentativas de acertar os cards-->
+
+                <!-- Barra de vida do Minecraft para erros contabilizados no modo "Hard"-->
+                <div class="health_bar health_bar_player1 hidden_stat">
+                    <img src="../img/Health.png" class="health_icon" id="health1">
+                    <img src="../img/Health.png" class="health_icon" id="health2">
+                    <img src="../img/Health.png" class="health_icon" id="health3">
+                    <img src="../img/Health.png" class="health_icon" id="health4">
+                    <img src="../img/Health.png" class="health_icon" id="health5">
+                    <img src="../img/Health.png" class="health_icon" id="health6">
+                    <img src="../img/Health.png" class="health_icon" id="health7">
+                    <img src="../img/Health.png" class="health_icon" id="health8">
+                </div>
+            </div>
+        </div>
+
+        <!-- Timer da partida-->
+        <div class="header_box timer_box">
+            <img src="../img/Clock.gif" alt="Relógio do tempo" class="header_icon">
+            <div class="header_text">
+                <span class="header_label">Tempo</span>
+                <span class="timer">00</span>
+            </div>
+        </div>
+
+        <!-- Player 2-->
+        <div class="header_box player_box player2_box">
+            <img src="../img/Player_two.png" alt="Ícone do jogador 2" class="header_icon">
+            <div class="header_text">
+                <span class="header_label">Player 2</span>
+                <span class="player player2_name"></span>
+                <span class="player_attempts">Tentativas: <span class="attempts_player2">0</span></span>
+            </div>
+        </div>
+    </header>
+
+        <div class="grid"></div>
+
+
+        <!-- Botaão para habilitar/desabilitar os sons do jogo-->
+        <div class="sound_toggle_box">
+
+            <!--Som de dano-->
+            <label class="sound_toggle_label">
+                <input type="checkbox" id="damage_toggle" checked>
+                    Damage Sound: ON
+            </label>
+
+            <!-- Som de cartas iguais-->
+            <label class="sound_toggle_label">
+                <input type="checkbox" id="match_toggle" checked>
+                     Match Cards Sound: ON
+            </label>
+        </div>
+
+
+        <!-- Tela de vitória -->
+        <div class="victory_screen hidden" id="victory_screen">
+            <div class="victory_box">
+
+                <span class="victory_title">Advancement Made!</span>
+                <h2 class="victory_heading">Memory Complete</h2>
+
+                <div class="victory_stats">
+                    <p id="victory_result_line" class="victory_result_line">
+                        <img src="../img/Trophy.png" alt="Troféu" class="victory_trophy">
+                        <span id="victory_player"></span>
+                    </p>
+
+                    <p>Tempo: <span id="victory_time"></span> segundos</p>
+                    <p id="victory_attempts_line">Tentativas: <span id="victory_attempts"></span></p>
+
+                    <div id="victory_player1_line" class="victory_player_line hidden_stat">
+                        <img src="../img/Player_one.png" alt="Player 1" class="victory_player_icon">
+                        <span id="victory_player1_attempts"></span>
+                    </div>
+
+                    <div id="victory_player2_line" class="victory_player_line hidden_stat">
+                        <img src="../img/Player_two.png" alt="Player 2" class="victory_player_icon">
+                        <span id="victory_player2_attempts"></span>
+                    </div>
+                </div>
+
+                <div class="victory_buttons">
+                    <button type="button" class="victory_button" id="play_again_button">Jogar novamente</button>
+                    <button type="button" class="victory_button" id="back_to_login_button">Voltar ao início</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de derrota do modo "Hard"-->
+        <div class="death_screen hidden" id="death_screen">
+            <div class="death_box">
+                <h2 class="death_title">Voce morreu!</h2>
+                <p class="death_reason"><span id="death_player_name"></span> morreu por errar demais</p>
+                <p class="death_score">Tentativas: <span id="death_errors"></span></p>
+                <p class="death_score">Tempo: <span id="death_time"></span> segundos</p>
+
+                <div class="death_buttons">
+                    <button type="button" class="death_button" id="respawn_button">Tentar novamente</button>
+                    <button type="button" class="death_button" id="death_back_button">Voltar ao início</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Som ao ganhar o jogo-->
+        <audio id="victory_sound">
+            <source src="./audio/xp.mp3" type="audio/mp3">
+        </audio>
+    </main>
+
+    <script>
+        if('serviceWorker' in navigator) {
+
+            navigator.serviceWorker.register('../service-worker.js')
+                .then(() => {
+                    console.log('Service Worker registrado com sucesso!');
+                })
+                .catch(error => {
+                    console.log('Erro ao registar Service Worker', error);
+                });
+        }
+    </script>
+
+</body>
+</html>
